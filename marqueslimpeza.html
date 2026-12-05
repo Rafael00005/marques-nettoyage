@@ -1,186 +1,554 @@
+
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Marques Nettoyage</title>
+
+  <title>Marques Nettoyage | Services à domicile</title>
+  <meta name="description" content="Marques Nettoyage propose des services de nettoyage à domicile à Saint-Orens, Balma, Labège et alentours. Demandez votre devis gratuit.">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    :root {
+      --blue: #073568;
+      --light-blue: #087fc5;
+      --pale: #f1f6fb;
+      --text: #526579;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      color: #26384a;
+      background: white;
+      line-height: 1.6;
+    }
+
+    /* MENU */
+    header {
+      background: white;
+      padding: 16px 6%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 15px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .logo {
+      color: var(--blue);
+      font-size: 24px;
+      font-weight: bold;
+    }
+
+    .logo span {
+      color: var(--light-blue);
+    }
+
+    nav {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: var(--blue);
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 14px;
+    }
+
+    nav a:hover {
+      color: var(--light-blue);
+    }
+
+    /* BOUTONS */
+    .btn {
+      display: inline-block;
+      background: var(--light-blue);
+      color: white;
+      padding: 14px 25px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: bold;
+      margin-top: 18px;
+    }
+
+    .btn:hover {
+      background: var(--blue);
+    }
+
+    /* ACCUEIL */
+    .hero {
+      min-height: 480px;
+      background:
+        linear-gradient(rgba(7,53,104,0.58), rgba(7,53,104,0.58)),
+        url("imagem/entrada.jpg") center/cover no-repeat;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 70px 20px;
+      color: white;
+    }
+
+    .hero-content {
+      max-width: 760px;
+    }
+
+    .hero h1 {
+      font-size: 43px;
+      margin-bottom: 15px;
+    }
+
+    .hero p {
+      font-size: 19px;
+    }
+
+    /* SECTIONS */
+    section {
+      padding: 70px 7%;
+      text-align: center;
+    }
+
+    .section-title {
+      color: var(--blue);
+      font-size: 32px;
+      margin-bottom: 15px;
+    }
+
+    .section-intro {
+      color: var(--text);
+      max-width: 750px;
+      margin: 0 auto 30px;
+    }
+
+    /* QUI SOMMES-NOUS */
+    .about {
+      background: var(--pale);
+    }
+
+    .about-content {
+      max-width: 850px;
+      margin: auto;
+    }
+
+    .about-content p {
+      color: var(--text);
+      margin-bottom: 15px;
+    }
+
+    /* SERVICES */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 25px;
+      max-width: 1000px;
+      margin: 35px auto 0;
+    }
+
+    .service-card {
+      background: var(--pale);
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+    }
+
+    .service-card img {
+      width: 100%;
+      height: 260px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .service-card h3 {
+      color: var(--blue);
+      padding: 18px;
+    }
+
+    /* ZONES */
+    .areas {
+      background: var(--blue);
+      color: white;
+    }
+
+    .areas .section-title,
+    .areas .section-intro {
+      color: white;
+    }
+
+    .area-list {
+      max-width: 850px;
+      margin: 25px auto 0;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .area-list span {
+      border: 1px solid rgba(255,255,255,0.6);
+      padding: 10px 18px;
+      border-radius: 25px;
+    }
+
+    /* CONTACT ET FORMULAIRE */
+    .contact {
+      background: var(--pale);
+    }
+
+    .quote-form {
+      max-width: 650px;
+      margin: 35px auto 0;
+      padding: 30px;
+      background: white;
+      border-radius: 15px;
+      box-shadow: 0 5px 25px rgba(0,0,0,0.08);
+      text-align: left;
+    }
+
+    .quote-form label {
+      display: block;
+      color: var(--blue);
+      font-weight: bold;
+      margin: 16px 0 7px;
+    }
+
+    .quote-form input,
+    .quote-form select,
+    .quote-form textarea {
+      width: 100%;
+      padding: 14px;
+      border: 1px solid #ccd8e5;
+      border-radius: 8px;
+      font-size: 15px;
+      font-family: Arial, sans-serif;
+      background: white;
+    }
+
+    .quote-form input:focus,
+    .quote-form select:focus,
+    .quote-form textarea:focus {
+      outline: 2px solid var(--light-blue);
+      border-color: var(--light-blue);
+    }
+
+    .submit-btn {
+      width: 100%;
+      border: none;
+      border-radius: 30px;
+      padding: 16px;
+      margin-top: 25px;
+      background: var(--light-blue);
+      color: white;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .submit-btn:hover {
+      background: var(--blue);
+    }
+
+    .form-note {
+      font-size: 12px;
+      color: #68798a;
+      margin-top: 15px;
+      text-align: center;
+    }
+
+    /* FOOTER */
+    footer {
+      background: #05294f;
+      color: white;
+      text-align: center;
+      padding: 30px 15px;
+    }
+
+    footer p {
+      margin: 7px 0;
+      font-size: 14px;
+    }
+
+    footer a {
+      color: white;
+      text-decoration: none;
+    }
+
+    /* WHATSAPP */
+    .whatsapp {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      background: #25D366;
+      color: white;
+      padding: 14px 20px;
+      border-radius: 35px;
+      text-decoration: none;
+      font-weight: bold;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      z-index: 1001;
+    }
+
+    /* MOBILE */
+    @media (max-width: 700px) {
+      header {
+        justify-content: center;
+      }
+
+      nav {
+        justify-content: center;
+        gap: 13px;
+      }
+
+      .hero {
+        min-height: 400px;
+      }
+
+      .hero h1 {
+        font-size: 30px;
+      }
+
+      .hero p {
+        font-size: 16px;
+      }
+
+      .section-title {
+        font-size: 27px;
+      }
+
+      .services-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .service-card img {
+        height: 230px;
+      }
+
+      .quote-form {
+        padding: 20px;
+      }
+    }
+  </style>
 </head>
+
 <body>
-  
+
+  <!-- MENU PRINCIPAL -->
+  <header>
+    <div class="logo">MARQUES <span>NETTOYAGE</span></div>
+
+    <nav>
+      <a href="#accueil">Accueil</a>
+      <a href="#apropos">Qui sommes-nous</a>
+      <a href="#services">Nos services</a>
+      <a href="#zones">Nos zones</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <!-- ACCUEIL -->
+  <div class="hero" id="accueil">
+    <div class="hero-content">
+      <h1>MARQUES NETTOYAGE À DOMICILE</h1>
+      <p>Un intérieur propre, sain et agréable !</p>
+      <p>Votre maison entre de bonnes mains.</p>
+
+      <a class="btn" href="#contact">
+        DEMANDER UN DEVIS
+      </a>
+    </div>
+  </div>
+
+  <!-- QUI SOMMES-NOUS -->
+  <section class="about" id="apropos">
+    <div class="about-content">
+      <h2 class="section-title">Qui sommes-nous ?</h2>
+
+      <p>
+        Marques Nettoyage est une entreprise familiale de services
+        à domicile, qui intervient principalement à Saint-Orens-de-Gameville
+        et dans les communes voisines.
+      </p>
+
+      <p>
+        Nous accordons une grande importance à la qualité du travail,
+        à l'organisation et au respect de votre intérieur.
+        Chaque demande est traitée avec sérieux et attention.
+      </p>
+
+      <p>
+        Notre objectif est de vous offrir un environnement propre,
+        agréable et bien entretenu, avec un service fiable et personnalisé.
+      </p>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <h2 class="section-title">Nos services</h2>
+
+    <p class="section-intro">
+      Des prestations adaptées à vos besoins pour prendre soin de votre maison.
+    </p>
+
+    <div class="services-grid">
+
+      <div class="service-card">
+        <img src="imagem/servicobancada.jpg"
+             alt="Nettoyage de la maison">
+        <h3>Nettoyage complet</h3>
+      </div>
+
+      <div class="service-card">
+        <img src="imagem/limpamdobanheiro.jpeg"
+             alt="Nettoyage de salle de bain">
+        <h3>Nettoyage de salle de bain</h3>
+      </div>
+
+      <div class="service-card">
+        <img src="imagem/aspirando.jpeg"
+             alt="Entretien de la maison">
+        <h3>Entretien de la maison</h3>
+      </div>
+
+      <div class="service-card">
+        <img src="imagem/qumSomos.jpg"
+             alt="Service de nettoyage soigné">
+        <h3>Un service soigné et fiable</h3>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ZONES D'INTERVENTION -->
+  <section class="areas" id="zones">
+    <h2 class="section-title">Nos zones d'intervention</h2>
+
+    <p class="section-intro">
+      Nous intervenons à domicile dans les communes suivantes :
+    </p>
+
+    <div class="area-list">
+      <span>Saint-Orens-de-Gameville</span>
+      <span>Quint-Fonsegrives</span>
+      <span>Balma</span>
+      <span>Labège</span>
+      <span>Drémil-Lafage</span>
+      <span>Flourens</span>
+      <span>Saint-Jean</span>
+      <span>L'Union</span>
+    </div>
+  </section>
+
+  <!-- CONTACT ET DEMANDE DE DEVIS -->
+  <section class="contact" id="contact">
+
+    <h2 class="section-title">Contactez-nous</h2>
+
+    <p class="section-intro">
+      Vous souhaitez faire appel à nos services ?
+      Remplissez le formulaire pour recevoir votre devis personnalisé.
+    </p>
+
+    <form class="quote-form"
+          action="https://formsubmit.co/Eliene@marquesnettoyage.com"
+          method="POST">
+
+      <input type="hidden" name="_subject"
+             value="Nouvelle demande de devis - Marques Nettoyage">
+
+      <input type="hidden" name="_template" value="table">
+
+      <label for="nom">Nom et prénom *</label>
+      <input type="text" id="nom" name="Nom et prénom"
+             placeholder="Votre nom complet" required>
+
+      <label for="telephone">Téléphone mobile *</label>
+      <input type="tel" id="telephone" name="Téléphone"
+             placeholder="06 00 00 00 00" required>
+
+      <label for="email">Adresse e-mail *</label>
+      <input type="email" id="email" name="E-mail"
+             placeholder="exemple@email.com" required>
+
+      <label for="adresse">Adresse du lieu d'intervention *</label>
+      <input type="text" id="adresse" name="Adresse du service"
+             placeholder="Adresse, code postal et ville" required>
+
+      <label for="prestation">Prestation souhaitée *</label>
+      <select id="prestation" name="Prestation souhaitée" required>
+        <option value="">Choisissez une prestation</option>
+        <option>Nettoyage complet</option>
+        <option>Nettoyage de salle de bain</option>
+        <option>Entretien régulier de la maison</option>
+        <option>Repassage</option>
+        <option>Grand nettoyage</option>
+        <option>Autre prestation</option>
+      </select>
+
+      <label for="message">Informations complémentaires</label>
+      <textarea id="message" name="Message"
+                rows="5"
+                placeholder="Décrivez vos besoins, la superficie du logement et vos disponibilités..."></textarea>
+
+      <button type="submit" class="submit-btn">
+        ENVOYER MA DEMANDE DE DEVIS
+      </button>
+
+      <p class="form-note">
+        * Champs obligatoires. Vos informations seront utilisées
+        uniquement pour répondre à votre demande.
+      </p>
+
+    </form>
+  </section>
+
+  <!-- PIED DE PAGE -->
+  <footer>
+    <h3>MARQUES NETTOYAGE</h3>
+    <p>Services à domicile</p>
+    <p>Saint-Orens-de-Gameville et ses alentours</p>
+
+    <p>
+      WhatsApp :
+      <a href="https://wa.me/33666204511" target="_blank">
+        06 66 20 45 11
+      </a>
+    </p>
+
+    <p>
+      E-mail :
+      <a href="mailto:Eliene@marquesnettoyage.com">
+        Eliene@marquesnettoyage.com
+      </a>
+    </p>
+
+    <p>© 2026 Marques Nettoyage - Tous droits réservés</p>
+  </footer>
+
+  <!-- BOUTON WHATSAPP FLOTTANT -->
+  <a class="whatsapp"
+     href="https://wa.me/33666204511?text=Bonjour%2C%20je%20souhaite%20un%20renseignement."
+     target="_blank"
+     aria-label="Contacter Marques Nettoyage sur WhatsApp">
+    WhatsApp
+  </a>
+
 </body>
 </html>
-<div class="marques">
-<style>
-.marques {
-  font-family: Arial, sans-serif;
-  color: #17365d;
-  background: #fff;
-  text-align: center;
-}
-.marques * {box-sizing:border-box}
-.marques .hero {
-  position:relative;
-  border-radius:15px;
-  overflow:hidden;
-}
-.marques .hero img {
-  width:100%;
-  display:block;
-  object-fit:cover;
-}
-.marques .intro {
-  padding:35px 20px;
-  background:#f3f8fc;
-}
-.marques h1 {
-  font-size:36px;
-  color:#073568;
-  margin:10px 0;
-}
-.marques h2 {
-  color:#07518c;
-  font-size:25px;
-}
-.marques p {
-  line-height:1.7;
-  color:#526579;
-}
-.marques .btn {
-  display:inline-block;
-  background:#087fc5;
-  color:white;
-  padding:16px 27px;
-  border-radius:30px;
-  text-decoration:none;
-  font-weight:bold;
-  margin-top:15px;
-}
-.marques .services {
-  padding:35px 15px;
-}
-.marques .gallery {
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:15px;
-  max-width:950px;
-  margin:25px auto;
-}
-.marques .item {
-  background:#f3f8fc;
-  border-radius:13px;
-  overflow:hidden;
-}
-.marques .item img {
-  width:100%;
-  height:250px;
-  object-fit:cover;
-  display:block;
-}
-.marques .item h3 {
-  padding:10px;
-  margin:5px;
-  color:#073568;
-}
-.marques .areas {
-  background:#073568;
-  color:white;
-  padding:35px 15px;
-}
-.marques .areas h2,
-.marques .areas p {color:white}
-.marques .contact {
-  padding:35px 20px;
-}
-.marques .final img {
-  width:100%;
-  display:block;
-}
-@media(max-width:600px) {
-  .marques h1 {font-size:27px}
-  .marques .gallery {grid-template-columns:1fr}
-  .marques .item img {height:230px}
-}
-</style>
 
-<!-- PHOTO PRINCIPALE -->
-<div class="hero">
-<img src="imagem/entrada.jpg" alt="Marques Nettoyage">
-</div>
 
-<div class="intro">
-<h1>Marques Nettoyage à Domicile</h1>
-<p>
-Un intérieur propre, sain et agréable !
-<br>
-Votre maison entre de bonnes mains.
-</p>
-<p>
-Nous proposons des prestations de nettoyage
-à domicile avec sérieux, organisation et attention
-aux moindres détails.
-</p>
-<a class="btn"
-href="mailto:Eliene@marquesnettoyage.com?subject=Demande%20de%20devis">
-DEMANDEZ VOTRE DEVIS
-</a>
-</div>
 
-<!-- NOS SERVICES -->
-<div class="services">
-<h2>Nos services</h2>
-<p>Des prestations adaptées à vos besoins.</p>
 
-<div class="gallery">
 
-<div class="item">
-<img src="imagem/servicobancada.jpg" alt="Nettoyage de salle de bain">
-<h3>Nettoyage complet</h3>
-</div>
-
-<div class="item">
-<img src="limpamdobanheiro.jpe" alt="Repassage de linge">
-<h3>Repassage de linge</h3>
-</div>
-
-<div class="item">
-<img src="imagem/aspirando.jpeg" alt="Entretien de la maison">
-<h3>Entretien de la maison</h3>
-</div>
-
-<div class="item">
-<img src="imagem/qumSomos.jpg" alt="Matériel de nettoyage">
-<h3>Un service soigné et fiable</h3>
-</div>
-
-</div>
-</div>
-
-<!-- ZONES -->
-<div class="areas">
-<h2>Nos zones d'intervention</h2>
-<p>
-Saint-Orens-de-Gameville · Quint-Fonsegrives ·
-Balma · Labège · Drémil-Lafage ·
-Flourens · Saint-Jean · L'Union
-</p>
-</div>
-
-<!-- CONTACT -->
-<div class="contact">
-<h2>Besoin d'un service de nettoyage ?</h2>
-<p>
-Contactez-nous pour obtenir votre devis personnalisé.
-Nous serons ravis de prendre soin de votre maison.
-</p>
-<a class="btn"
-href="mailto:Eliene@marquesnettoyage.com?subject=Demande%20de%20devis">
-CONTACTEZ-NOUS
-</a>
-</div>
-
-<!-- BANNIERE FINALE -->
-<div class="final">
-<img src="URL_PHOTO_5" alt="Demandez votre devis gratuit">
-</div>
-
-</div>
