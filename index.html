@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -23,11 +22,22 @@
       --text: #526579;
     }
 
+    html {
+      scroll-padding-top: 110px;
+    }
+
     body {
       font-family: Arial, sans-serif;
       color: #26384a;
       background: white;
       line-height: 1.6;
+      width: 100%;
+      overflow-x: hidden;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
     }
 
     /* MENU */
@@ -57,6 +67,7 @@
 
     nav {
       display: flex;
+      align-items: center;
       gap: 20px;
       flex-wrap: wrap;
     }
@@ -82,6 +93,7 @@
       text-decoration: none;
       font-weight: bold;
       margin-top: 18px;
+      transition: background 0.2s ease;
     }
 
     .btn:hover {
@@ -104,26 +116,30 @@
 
     .hero-content {
       max-width: 760px;
+      width: 100%;
     }
 
     .hero h1 {
-      font-size: 43px;
+      font-size: clamp(29px, 4vw, 43px);
+      line-height: 1.2;
       margin-bottom: 15px;
     }
 
     .hero p {
-      font-size: 19px;
+      font-size: clamp(16px, 2vw, 19px);
     }
 
     /* SECTIONS */
     section {
       padding: 70px 7%;
       text-align: center;
+      scroll-margin-top: 100px;
     }
 
     .section-title {
       color: var(--blue);
-      font-size: 32px;
+      font-size: clamp(25px, 3vw, 32px);
+      line-height: 1.25;
       margin-bottom: 15px;
     }
 
@@ -168,7 +184,6 @@
       width: 100%;
       height: 260px;
       object-fit: cover;
-      display: block;
     }
 
     .service-card h3 {
@@ -209,6 +224,7 @@
 
     .quote-form {
       max-width: 650px;
+      width: 100%;
       margin: 35px auto 0;
       padding: 30px;
       background: white;
@@ -227,13 +243,19 @@
     .quote-form input,
     .quote-form select,
     .quote-form textarea {
+      display: block;
       width: 100%;
+      min-width: 0;
       padding: 14px;
       border: 1px solid #ccd8e5;
       border-radius: 8px;
-      font-size: 15px;
+      font-size: 16px;
       font-family: Arial, sans-serif;
       background: white;
+    }
+
+    .quote-form textarea {
+      resize: vertical;
     }
 
     .quote-form input:focus,
@@ -273,6 +295,7 @@
       color: white;
       text-align: center;
       padding: 30px 15px;
+      overflow-wrap: anywhere;
     }
 
     footer p {
@@ -288,8 +311,8 @@
     /* WHATSAPP */
     .whatsapp {
       position: fixed;
-      bottom: 22px;
-      right: 22px;
+      bottom: 20px;
+      right: 20px;
       background: #25D366;
       color: white;
       padding: 14px 20px;
@@ -300,19 +323,51 @@
       z-index: 1001;
     }
 
-    /* MOBILE */
-    @media (max-width: 700px) {
+    /* TABLETTES */
+    @media (max-width: 900px) {
       header {
         justify-content: center;
       }
 
       nav {
         justify-content: center;
-        gap: 13px;
+      }
+
+      section {
+        padding: 55px 5%;
+      }
+    }
+
+    /* TELEPHONES */
+    @media (max-width: 700px) {
+      html {
+        scroll-padding-top: 145px;
+      }
+
+      header {
+        padding: 14px 12px;
+        gap: 10px;
+      }
+
+      .logo {
+        font-size: 21px;
+        text-align: center;
+      }
+
+      nav {
+        width: 100%;
+        justify-content: center;
+        gap: 10px 16px;
+      }
+
+      nav a {
+        font-size: 13px;
       }
 
       .hero {
-        min-height: 400px;
+        min-height: 380px;
+        padding: 55px 18px;
+        background-position: center;
       }
 
       .hero h1 {
@@ -323,20 +378,68 @@
         font-size: 16px;
       }
 
+      section {
+        padding: 48px 18px;
+      }
+
       .section-title {
-        font-size: 27px;
+        font-size: 26px;
       }
 
       .services-grid {
         grid-template-columns: 1fr;
+        gap: 20px;
       }
 
       .service-card img {
         height: 230px;
       }
 
+      .area-list {
+        gap: 9px;
+      }
+
+      .area-list span {
+        padding: 9px 13px;
+        font-size: 14px;
+      }
+
       .quote-form {
-        padding: 20px;
+        padding: 20px 16px;
+      }
+
+      .whatsapp {
+        right: 14px;
+        bottom: 14px;
+        padding: 12px 17px;
+        font-size: 14px;
+      }
+    }
+
+    /* PETITS TELEPHONES */
+    @media (max-width: 380px) {
+      .logo {
+        font-size: 19px;
+      }
+
+      nav {
+        gap: 9px 12px;
+      }
+
+      nav a {
+        font-size: 12px;
+      }
+
+      .hero h1 {
+        font-size: 27px;
+      }
+
+      .hero {
+        min-height: 340px;
+      }
+
+      .section-title {
+        font-size: 24px;
       }
     }
   </style>
@@ -476,14 +579,14 @@
              placeholder="Votre nom complet" required>
 
       <label for="telephone">Téléphone mobile *</label>
-     <input type="tel" id="telephone" name="Téléphone"
-placeholder="06 12 34 56 78"
-inputmode="numeric"
-pattern="0[67][0-9]{8}"
-maxlength="10"
-minlength="10"
-oninput="this.value=this.value.replace(/[^0-9]/g,'').slice(0,10)"
-required>
+      <input type="tel" id="telephone" name="Téléphone"
+             placeholder="06 12 34 56 78"
+             inputmode="numeric"
+             pattern="0[67][0-9]{8}"
+             maxlength="10"
+             minlength="10"
+             oninput="this.value=this.value.replace(/[^0-9]/g,'').slice(0,10)"
+             required>
 
       <label for="email">Adresse e-mail *</label>
       <input type="email" id="email" name="E-mail"
@@ -541,23 +644,17 @@ required>
       </a>
     </p>
 
-    <p>© 2026 Marques Nettoyage - Tous droits réservés</p>
+    <p>©️ 2026 Marques Nettoyage - Tous droits réservés</p>
   </footer>
 
   <!-- BOUTON WHATSAPP FLOTTANT -->
- <!-- BOTÃO WHATSAPP FLUTTANT -->
-<a class="whatsapp"
-   href="https://wa.me/33666204511?text=Bonjour%2C%20je%20souhaite%20un%20renseignement"
-   target="_blank"
-   rel="noopener noreferrer"
-   aria-label="Contacter Marques Nettoyage sur WhatsApp">
-   WhatsApp
-
+  <a class="whatsapp"
+     href="https://wa.me/33666204511?text=Bonjour%2C%20je%20souhaite%20un%20renseignement"
+     target="_blank"
+     rel="noopener noreferrer"
+     aria-label="Contacter Marques Nettoyage sur WhatsApp">
+     WhatsApp
+  </a>
 
 </body>
 </html>
-
-
-
-
-
