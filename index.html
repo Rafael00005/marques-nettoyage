@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title>Marques Nettoyage | Services à domicile</title>
-  <meta name="description" content="Marques Nettoyage propose des services de nettoyage à domicile à Saint-Orens, Balma, Labège et alentours. Demandez votre devis gratuit.">
+  <title>Marques Nettoyage | Services à domicile et professionnels</title>
+  <meta name="description" content="Marques Nettoyage propose des services de nettoyage à domicile, bureaux, commerces et fin de chantier à Saint-Orens, Balma, Labège et alentours. Demandez votre devis gratuit.">
 
   <style>
     * {
@@ -20,6 +20,7 @@
       --light-blue: #087fc5;
       --pale: #f1f6fb;
       --text: #526579;
+      --green: #25D366;
     }
 
     html {
@@ -257,6 +258,29 @@
       border-color: var(--light-blue);
     }
 
+    .booking-box {
+      background: #f1f6fb;
+      border: 1px solid #d5e4f2;
+      padding: 20px;
+      border-radius: 12px;
+      margin: 25px 0;
+    }
+
+    .booking-box h3 {
+      color: var(--blue);
+      margin-bottom: 8px;
+    }
+
+    .booking-info {
+      background: white;
+      border-left: 4px solid var(--light-blue);
+      padding: 12px;
+      margin-top: 15px;
+      border-radius: 5px;
+      font-size: 14px;
+      color: var(--text);
+    }
+
     .submit-btn {
       width: 100%;
       border: none;
@@ -303,7 +327,7 @@
       position: fixed;
       bottom: 20px;
       right: 20px;
-      background: #25D366;
+      background: var(--green);
       color: white;
       padding: 14px 20px;
       border-radius: 35px;
@@ -396,6 +420,10 @@
         padding: 20px 16px;
       }
 
+      .booking-box {
+        padding: 15px;
+      }
+
       .whatsapp {
         right: 14px;
         bottom: 14px;
@@ -467,13 +495,13 @@
 
       <p>
         Marques Nettoyage est une entreprise familiale de services
-        à domicile, qui intervient principalement à Saint-Orens-de-Gameville
-        et dans les communes voisines.
+        à domicile et professionnels, qui intervient principalement
+        à Saint-Orens-de-Gameville et dans les communes voisines.
       </p>
 
       <p>
         Nous accordons une grande importance à la qualité du travail,
-        à l'organisation et au respect de votre intérieur.
+        à l'organisation et au respect de votre intérieur et de vos locaux.
         Chaque demande est traitée avec sérieux et attention.
       </p>
 
@@ -489,7 +517,7 @@
     <h2 class="section-title">Nos services</h2>
 
     <p class="section-intro">
-      Des prestations adaptées à vos besoins pour prendre soin de votre maison.
+      Des prestations adaptées à vos besoins pour prendre soin de votre maison et de vos locaux professionnels.
     </p>
 
     <div class="services-grid">
@@ -526,7 +554,7 @@
     <h2 class="section-title">Nos zones d'intervention</h2>
 
     <p class="section-intro">
-      Nous intervenons à domicile dans les communes suivantes :
+      Nous intervenons à domicile et dans les locaux professionnels dans les communes suivantes :
     </p>
 
     <div class="area-list">
@@ -541,14 +569,15 @@
     </div>
   </section>
 
-  <!-- CONTACT ET DEMANDE DE DEVIS -->
+  <!-- CONTACT ET AGENDAMENTO -->
   <section class="contact" id="contact">
 
     <h2 class="section-title">Contactez-nous</h2>
 
     <p class="section-intro">
-      Vous souhaitez faire appel à nos services ?
-      Remplissez le formulaire pour recevoir votre devis personnalisé.
+      Demandez votre devis ou choisissez une date et un horaire
+      pour votre prestation. Toute réservation sera confirmée
+      après validation par Marques Nettoyage.
     </p>
 
     <form class="quote-form"
@@ -577,29 +606,65 @@
       <input type="text" id="adresse" name="Adresse du service"
              placeholder="Adresse, code postal et ville" required>
 
-      <label for="prestation">Prestation souhaitée *</label>
-      <select id="prestation" name="Prestation souhaitée" required>
-        <option value="">Choisissez une prestation</option>
-        <option>Nettoyage complet</option>
-        <option>Nettoyage de salle de bain</option>
-        <option>Entretien régulier de la maison</option>
-        <option>Repassage</option>
-        <option>Grand nettoyage</option>
-        <option>Autre prestation</option>
-      </select>
+      <!-- AGENDAMENTO -->
+      <div class="booking-box">
+        <h3>Réserver une prestation</h3>
+
+        <p class="form-note">
+          Choisissez le type de nettoyage, la date, la durée
+          et l'horaire souhaité.
+        </p>
+
+        <label for="prestation">Type de prestation *</label>
+        <select id="prestation" name="Prestation souhaitée" required>
+          <option value="">Choisissez une prestation</option>
+          <option value="maison">Nettoyage maison / appartement</option>
+          <option value="bureau">Nettoyage bureau</option>
+          <option value="commerce">Nettoyage commerce</option>
+          <option value="chantier">Nettoyage fin de chantier</option>
+          <option value="special">Autres services professionnels</option>
+        </select>
+
+        <label for="dateRdv">Date souhaitée *</label>
+        <input type="date" id="dateRdv"
+               name="Date souhaitée" required>
+
+        <label for="duree">Durée de la prestation *</label>
+        <select id="duree" name="Durée" required>
+          <option value="2">2 heures minimum</option>
+          <option value="3">3 heures</option>
+          <option value="4">4 heures</option>
+          <option value="5">5 heures</option>
+          <option value="6">6 heures</option>
+          <option value="7">7 heures</option>
+          <option value="8">8 heures</option>
+        </select>
+
+        <label for="heureRdv">Horaire souhaité *</label>
+        <select id="heureRdv" name="Horaire souhaité" required>
+          <option value="">Choisissez une date et une prestation</option>
+        </select>
+
+        <div class="booking-info" id="planningInfo" aria-live="polite">
+          Les horaires proposés dépendent du type de prestation et du jour choisi.
+        </div>
+
+        <input type="hidden" name="Statut réservation"
+               value="En attente de confirmation">
+      </div>
 
       <label for="message">Informations complémentaires</label>
       <textarea id="message" name="Message"
                 rows="5"
-                placeholder="Décrivez vos besoins, la superficie du logement et vos disponibilités..."></textarea>
+                placeholder="Décrivez vos besoins, la superficie du logement ou des locaux et vos disponibilités..."></textarea>
 
       <button type="submit" class="submit-btn">
-        ENVOYER MA DEMANDE DE DEVIS
+        ENVOYER MA DEMANDE DE DEVIS / RÉSERVATION
       </button>
 
       <p class="form-note">
-        * Champs obligatoires. Vos informations seront utilisées
-        uniquement pour répondre à votre demande.
+        * Champs obligatoires. Votre demande de réservation
+        sera confirmée après validation par Marques Nettoyage.
       </p>
 
     </form>
@@ -608,7 +673,7 @@
   <!-- PIED DE PAGE -->
   <footer>
     <h3>MARQUES NETTOYAGE</h3>
-    <p>Services à domicile</p>
+    <p>Services à domicile et professionnels</p>
     <p>Saint-Orens-de-Gameville et ses alentours</p>
 
     <p>
@@ -628,7 +693,7 @@
     <p>©️ 2026 Marques Nettoyage - Tous droits réservés</p>
   </footer>
 
-  <!-- BOUTON WHATSAPP FLOTTANT -->
+  <!-- BOUTON WHATSAPP -->
   <a class="whatsapp"
      href="https://wa.me/33666204511?text=Bonjour%2C%20je%20souhaite%20un%20renseignement"
      target="_blank"
@@ -636,6 +701,141 @@
      aria-label="Contacter Marques Nettoyage sur WhatsApp">
      WhatsApp
   </a>
+
+  <!-- GESTION DES HORAIRES -->
+  <script>
+    const prestation = document.getElementById("prestation");
+    const dateRdv = document.getElementById("dateRdv");
+    const duree = document.getElementById("duree");
+    const heureRdv = document.getElementById("heureRdv");
+    const planningInfo = document.getElementById("planningInfo");
+
+    // Date locale : empêche de choisir une date passée
+    function dateLocale() {
+      const now = new Date();
+      const year = now.getFullYear();
+      const month = String(now.getMonth() + 1).padStart(2, "0");
+      const day = String(now.getDate()).padStart(2, "0");
+      return `${year}-${month}-${day}`;
+    }
+
+    dateRdv.min = dateLocale();
+
+    function actualiserHoraires() {
+      const service = prestation.value;
+      const date = dateRdv.value;
+      const hours = parseInt(duree.value, 10);
+
+      heureRdv.innerHTML = "";
+      heureRdv.disabled = true;
+
+      if (!service || !date) {
+        heureRdv.innerHTML =
+          '<option value="">Choisissez une date et une prestation</option>';
+        planningInfo.textContent =
+          "Choisissez une prestation et une date pour afficher les horaires autorisés.";
+        return;
+      }
+
+      if (date < dateLocale()) {
+        heureRdv.innerHTML =
+          '<option value="">Date non valide</option>';
+        planningInfo.textContent =
+          "Veuillez choisir une date à partir d'aujourd'hui.";
+        return;
+      }
+
+      // 0 = dimanche, 6 = samedi
+      const day = new Date(date + "T12:00:00").getDay();
+      const isWeekend = day === 0 || day === 6;
+      const isHome = service === "maison";
+
+      let start;
+      let end;
+
+      if (isHome && isWeekend) {
+        heureRdv.innerHTML =
+          '<option value="">Service non disponible ce jour</option>';
+        planningInfo.textContent =
+          "Le nettoyage des maisons et appartements est disponible uniquement du lundi au vendredi, de 9h à 17h.";
+        return;
+      }
+
+      if (isHome) {
+        start = 9;
+        end = 17;
+        planningInfo.textContent =
+          "Nettoyage à domicile : du lundi au vendredi, de 9h à 17h. Durée minimale : 2 heures.";
+      } else if (isWeekend) {
+        start = 9;
+        end = 23;
+        planningInfo.textContent =
+          "Services professionnels : samedi et dimanche, de 9h à 23h. Durée minimale : 2 heures.";
+      } else {
+        start = 17;
+        end = 23;
+        planningInfo.textContent =
+          "Services professionnels : du lundi au vendredi, de 17h à 23h. Durée minimale : 2 heures.";
+      }
+
+      // Horários de início de hora em hora.
+      // O término precisa respeitar o horário de fechamento.
+      let count = 0;
+
+      for (let h = start; h + hours <= end; h++) {
+        const inicio = String(h).padStart(2, "0") + ":00";
+        const fim = String(h + hours).padStart(2, "0") + ":00";
+
+        // Não oferecer horários anteriores ao momento atual hoje.
+        if (date === dateLocale()) {
+          const now = new Date();
+          const currentMinutes = now.getHours() * 60 + now.getMinutes();
+          const startMinutes = h * 60;
+
+          if (startMinutes <= currentMinutes) {
+            continue;
+          }
+        }
+
+        const option = document.createElement("option");
+        option.value = inicio;
+        option.textContent = inicio + " - " + fim;
+        heureRdv.appendChild(option);
+        count++;
+      }
+
+      if (count === 0) {
+        heureRdv.innerHTML =
+          '<option value="">Aucun horaire disponible</option>';
+        planningInfo.textContent +=
+          " Il n'y a pas de créneau possible pour cette durée.";
+      } else {
+        heureRdv.insertAdjacentHTML(
+          "afterbegin",
+          '<option value="">Choisissez votre horaire</option>'
+        );
+        heureRdv.disabled = false;
+      }
+    }
+
+    prestation.addEventListener("change", actualiserHoraires);
+    dateRdv.addEventListener("change", actualiserHoraires);
+    duree.addEventListener("change", actualiserHoraires);
+
+    // Revalida os campos antes de enviar
+    document.querySelector(".quote-form").addEventListener("submit", function(event) {
+      if (!prestation.value || !dateRdv.value || !heureRdv.value) {
+        event.preventDefault();
+        alert("Veuillez choisir une prestation, une date et un horaire.");
+        return;
+      }
+
+      if (dateRdv.value < dateLocale()) {
+        event.preventDefault();
+        alert("Veuillez choisir une date valide.");
+      }
+    });
+  </script>
 
 </body>
 </html>
