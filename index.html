@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Marques Nettoyage | Services à domicile et professionnels</title>
   <meta name="description" content="Marques Nettoyage propose des services de nettoyage à domicile, bureaux, commerces et fin de chantier à Saint-Orens, Balma, Labège et alentours. Demandez votre devis gratuit.">
+
   <style>
     *{margin:0;padding:0;box-sizing:border-box;scroll-behavior:smooth}
     :root{--blue:#073568;--light-blue:#087fc5;--pale:#f1f6fb;--text:#526579;--green:#25D366}
@@ -12,259 +13,445 @@
     body{font-family:Arial,sans-serif;color:#26384a;background:white;line-height:1.6;width:100%;overflow-x:hidden}
     img{display:block;max-width:100%}
     header{background:white;padding:16px 6%;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:15px;box-shadow:0 2px 12px rgba(0,0,0,.08);position:sticky;top:0;z-index:1000}
-    .logo{color:var(--blue);font-size:24px;font-weight:bold}.logo span{color:var(--light-blue)}
-    nav{display:flex;align-items:center;gap:20px;flex-wrap:wrap}nav a{color:var(--blue);text-decoration:none;font-weight:bold;font-size:14px}nav a:hover{color:var(--light-blue)}
-    .btn{display:inline-block;background:var(--light-blue);color:white;padding:14px 25px;border-radius:30px;text-decoration:none;font-weight:bold;margin-top:18px;transition:background .2s}.btn:hover{background:var(--blue)}
+    .logo{color:var(--blue);font-size:24px;font-weight:bold}
+    .logo span{color:var(--light-blue)}
+    nav{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+    nav a{color:var(--blue);text-decoration:none;font-weight:bold;font-size:14px}
+    nav a:hover{color:var(--light-blue)}
+    .btn{display:inline-block;background:var(--light-blue);color:white;padding:14px 25px;border-radius:30px;text-decoration:none;font-weight:bold;margin-top:18px;transition:background .2s}
+    .btn:hover{background:var(--blue)}
     .hero{min-height:480px;background:linear-gradient(rgba(7,53,104,.58),rgba(7,53,104,.58)),url("imagem/entrada.jpg") center/cover no-repeat;display:flex;align-items:center;justify-content:center;text-align:center;padding:70px 20px;color:white}
-    .hero-content{max-width:760px;width:100%}.hero h1{font-size:clamp(29px,4vw,43px);line-height:1.2;margin-bottom:15px}.hero p{font-size:clamp(16px,2vw,19px)}
-    section{padding:70px 7%;text-align:center;scroll-margin-top:100px}.section-title{color:var(--blue);font-size:clamp(25px,3vw,32px);line-height:1.25;margin-bottom:15px}.section-intro{color:var(--text);max-width:750px;margin:0 auto 30px}
-    .about{background:var(--pale)}.about-content{max-width:850px;margin:auto}.about-content p{color:var(--text);margin-bottom:15px}
-    .services-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:25px;max-width:1000px;margin:35px auto 0}.service-card{background:var(--pale);border-radius:15px;overflow:hidden;box-shadow:0 4px 15px rgba(0,0,0,.06)}.service-card img{width:100%;height:260px;object-fit:cover}.service-card h3{color:var(--blue);padding:18px}
-    .areas{background:var(--blue);color:white}.areas .section-title,.areas .section-intro{color:white}.area-list{max-width:850px;margin:25px auto 0;display:flex;justify-content:center;flex-wrap:wrap;gap:12px}.area-list span{border:1px solid rgba(255,255,255,.6);padding:10px 18px;border-radius:25px}
-    .contact{background:var(--pale)}.quote-form{max-width:650px;width:100%;margin:35px auto 0;padding:30px;background:white;border-radius:15px;box-shadow:0 5px 25px rgba(0,0,0,.08);text-align:left}
-    .quote-form label{display:block;color:var(--blue);font-weight:bold;margin:16px 0 7px}.quote-form input,.quote-form select,.quote-form textarea{display:block;width:100%;min-width:0;padding:14px;border:1px solid #ccd8e5;border-radius:8px;font-size:16px;font-family:Arial,sans-serif;background:white}.quote-form textarea{resize:vertical}.quote-form input:focus,.quote-form select:focus,.quote-form textarea:focus{outline:2px solid var(--light-blue);border-color:var(--light-blue)}
-    .booking-box{background:#f1f6fb;border:1px solid #d5e4f2;padding:20px;border-radius:12px;margin:25px 0}.booking-box h3{color:var(--blue);margin-bottom:8px}.booking-info{background:white;border-left:4px solid var(--light-blue);padding:12px;margin-top:15px;border-radius:5px;font-size:14px;color:var(--text)}
-    .submit-btn{width:100%;border:none;border-radius:30px;padding:16px;margin-top:25px;background:var(--light-blue);color:white;font-size:15px;font-weight:bold;cursor:pointer}.submit-btn:hover{background:var(--blue)}.submit-btn:disabled{opacity:.6;cursor:not-allowed}
+    .hero-content{max-width:760px;width:100%}
+    .hero h1{font-size:clamp(29px,4vw,43px);line-height:1.2;margin-bottom:15px}
+    .hero p{font-size:clamp(16px,2vw,19px)}
+    section{padding:70px 7%;text-align:center;scroll-margin-top:100px}
+    .section-title{color:var(--blue);font-size:clamp(25px,3vw,32px);line-height:1.25;margin-bottom:15px}
+    .section-intro{color:var(--text);max-width:750px;margin:0 auto 30px}
+    .about{background:var(--pale)}
+    .about-content{max-width:850px;margin:auto}
+    .about-content p{color:var(--text);margin-bottom:15px}
+    .services-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:25px;max-width:1000px;margin:35px auto 0}
+    .service-card{background:var(--pale);border-radius:15px;overflow:hidden;box-shadow:0 4px 15px rgba(0,0,0,.06)}
+    .service-card img{width:100%;height:260px;object-fit:cover}
+    .service-card h3{color:var(--blue);padding:18px}
+    .areas{background:var(--blue);color:white}
+    .areas .section-title,.areas .section-intro{color:white}
+    .area-list{max-width:850px;margin:25px auto 0;display:flex;justify-content:center;flex-wrap:wrap;gap:12px}
+    .area-list span{border:1px solid rgba(255,255,255,.6);padding:10px 18px;border-radius:25px}
+    .contact{background:var(--pale)}
+    .quote-form{max-width:650px;width:100%;margin:35px auto 0;padding:30px;background:white;border-radius:15px;box-shadow:0 5px 25px rgba(0,0,0,.08);text-align:left}
+    .quote-form label{display:block;color:var(--blue);font-weight:bold;margin:16px 0 7px}
+    .quote-form input,.quote-form select,.quote-form textarea{display:block;width:100%;min-width:0;padding:14px;border:1px solid #ccd8e5;border-radius:8px;font-size:16px;font-family:Arial,sans-serif;background:white}
+    .quote-form textarea{resize:vertical}
+    .quote-form input:focus,.quote-form select:focus,.quote-form textarea:focus{outline:2px solid var(--light-blue);border-color:var(--light-blue)}
+    .booking-box{background:#f1f6fb;border:1px solid #d5e4f2;padding:20px;border-radius:12px;margin:25px 0}
+    .booking-box h3{color:var(--blue);margin-bottom:8px}
+    .booking-info{background:white;border-left:4px solid var(--light-blue);padding:12px;margin-top:15px;border-radius:5px;font-size:14px;color:var(--text)}
+    .submit-btn{width:100%;border:none;border-radius:30px;padding:16px;margin-top:25px;background:var(--light-blue);color:white;font-size:15px;font-weight:bold;cursor:pointer}
+    .submit-btn:hover{background:var(--blue)}
+    .submit-btn:disabled{opacity:.6;cursor:not-allowed}
     .form-note{font-size:12px;color:#68798a;margin-top:15px;text-align:center}
-    footer{background:#05294f;color:white;text-align:center;padding:30px 15px;overflow-wrap:anywhere}footer p{margin:7px 0;font-size:14px}footer a{color:white;text-decoration:none}
+    footer{background:#05294f;color:white;text-align:center;padding:30px 15px;overflow-wrap:anywhere}
+    footer p{margin:7px 0;font-size:14px}
+    footer a{color:white;text-decoration:none}
     .whatsapp{position:fixed;bottom:20px;right:20px;background:var(--green);color:white;padding:14px 20px;border-radius:35px;text-decoration:none;font-weight:bold;box-shadow:0 4px 12px rgba(0,0,0,.2);z-index:1001}
-    @media(max-width:900px){header{justify-content:center}nav{justify-content:center}section{padding:55px 5%}}
-    @media(max-width:700px){html{scroll-padding-top:145px}header{padding:14px 12px;gap:10px}.logo{font-size:21px;text-align:center}nav{width:100%;justify-content:center;gap:10px 16px}nav a{font-size:13px}.hero{min-height:380px;padding:55px 18px;background-position:center}.hero h1{font-size:30px}.hero p{font-size:16px}section{padding:48px 18px}.section-title{font-size:26px}.services-grid{grid-template-columns:1fr;gap:20px}.service-card img{height:230px}.area-list{gap:9px}.area-list span{padding:9px 13px;font-size:14px}.quote-form{padding:20px 16px}.booking-box{padding:15px}.whatsapp{right:14px;bottom:14px;padding:12px 17px;font-size:14px}}
-    @media(max-width:380px){.logo{font-size:19px}nav{gap:9px 12px}nav a{font-size:12px}.hero h1{font-size:27px}.hero{min-height:340px}.section-title{font-size:24px}}
+
+    @media(max-width:900px){
+      header{justify-content:center}
+      nav{justify-content:center}
+      section{padding:55px 5%}
+    }
+    @media(max-width:700px){
+      html{scroll-padding-top:145px}
+      header{padding:14px 12px;gap:10px}
+      .logo{font-size:21px;text-align:center}
+      nav{width:100%;justify-content:center;gap:10px 16px}
+      nav a{font-size:13px}
+      .hero{min-height:380px;padding:55px 18px;background-position:center}
+      .hero h1{font-size:30px}
+      .hero p{font-size:16px}
+      section{padding:48px 18px}
+      .section-title{font-size:26px}
+      .services-grid{grid-template-columns:1fr;gap:20px}
+      .service-card img{height:230px}
+      .area-list{gap:9px}
+      .area-list span{padding:9px 13px;font-size:14px}
+      .quote-form{padding:20px 16px}
+      .booking-box{padding:15px}
+      .whatsapp{right:14px;bottom:14px;padding:12px 17px;font-size:14px}
+    }
+    @media(max-width:380px){
+      .logo{font-size:19px}
+      nav{gap:9px 12px}
+      nav a{font-size:12px}
+      .hero h1{font-size:27px}
+      .hero{min-height:340px}
+      .section-title{font-size:24px}
+    }
   </style>
 </head>
+
 <body>
-  <header>
-    <div class="logo">MARQUES <span>NETTOYAGE</span></div>
-    <nav><a href="#accueil">Accueil</a><a href="#apropos">Qui sommes-nous</a><a href="#services">Nos services</a><a href="#zones">Nos zones</a><a href="#contact">Contact</a></nav>
-  </header>
+<header>
+  <div class="logo">MARQUES <span>NETTOYAGE</span></div>
+  <nav>
+    <a href="#accueil">Accueil</a>
+    <a href="#apropos">Qui sommes-nous</a>
+    <a href="#services">Nos services</a>
+    <a href="#zones">Nos zones</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
 
-  <div class="hero" id="accueil"><div class="hero-content">
+<div class="hero" id="accueil">
+  <div class="hero-content">
     <h1>MARQUES NETTOYAGE À DOMICILE<br>Bureaux et autres</h1>
-    <p>Un intérieur propre, sain et agréable !</p><p>Votre maison entre de bonnes mains.</p>
+    <p>Un intérieur propre, sain et agréable !</p>
+    <p>Votre maison entre de bonnes mains.</p>
     <a class="btn" href="#contact">DEMANDER UN DEVIS</a>
-  </div></div>
+  </div>
+</div>
 
-  <section class="about" id="apropos"><div class="about-content">
+<section class="about" id="apropos">
+  <div class="about-content">
     <h2 class="section-title">Qui sommes-nous ?</h2>
     <p>Marques Nettoyage est une entreprise familiale de services à domicile et professionnels, qui intervient principalement à Saint-Orens-de-Gameville et dans les communes voisines.</p>
     <p>Nous accordons une grande importance à la qualité du travail, à l'organisation et au respect de votre intérieur et de vos locaux. Chaque demande est traitée avec sérieux et attention.</p>
     <p>Notre objectif est de vous offrir un environnement propre, agréable et bien entretenu, avec un service fiable et personnalisé.</p>
-  </div></section>
+  </div>
+</section>
 
-  <section id="services"><h2 class="section-title">Nos services</h2>
-    <p class="section-intro">Des prestations adaptées à vos besoins pour prendre soin de votre maison et de vos locaux professionnels.</p>
-    <div class="services-grid">
-      <div class="service-card"><img src="imagem/servicobancada.jpg" alt="Nettoyage de la maison"><h3>Nettoyage complet</h3></div>
-      <div class="service-card"><img src="imagem/limpamdobanheiro.jpeg" alt="Nettoyage de salle de bain"><h3>Nettoyage de salle de bain</h3></div>
-      <div class="service-card"><img src="imagem/aspirando.jpeg" alt="Entretien de la maison"><h3>Entretien de la maison</h3></div>
-      <div class="service-card"><img src="imagem/qumSomos.jpg" alt="Service de nettoyage soigné"><h3>Un service soigné et fiable</h3></div>
+<section id="services">
+  <h2 class="section-title">Nos services</h2>
+  <p class="section-intro">Des prestations adaptées à vos besoins pour prendre soin de votre maison et de vos locaux professionnels.</p>
+  <div class="services-grid">
+    <div class="service-card">
+      <img src="imagem/servicobancada.jpg" alt="Nettoyage de la maison">
+      <h3>Nettoyage complet</h3>
     </div>
-  </section>
+    <div class="service-card">
+      <img src="imagem/limpamdobanheiro.jpeg" alt="Nettoyage de salle de bain">
+      <h3>Nettoyage de salle de bain</h3>
+    </div>
+    <div class="service-card">
+      <img src="imagem/aspirando.jpeg" alt="Entretien de la maison">
+      <h3>Entretien de la maison</h3>
+    </div>
+    <div class="service-card">
+      <img src="imagem/qumSomos.jpg" alt="Service de nettoyage soigné">
+      <h3>Un service soigné et fiable</h3>
+    </div>
+  </div>
+</section>
 
-  <section class="areas" id="zones"><h2 class="section-title">Nos zones d'intervention</h2>
-    <p class="section-intro">Nous intervenons à domicile et dans les locaux professionnels dans les communes suivantes :</p>
-    <div class="area-list"><span>Saint-Orens-de-Gameville</span><span>Quint-Fonsegrives</span><span>Balma</span><span>Labège</span><span>Drémil-Lafage</span><span>Flourens</span><span>Saint-Jean</span><span>L'Union</span></div>
-  </section>
+<section class="areas" id="zones">
+  <h2 class="section-title">Nos zones d'intervention</h2>
+  <p class="section-intro">Nous intervenons à domicile et dans les locaux professionnels dans les communes suivantes :</p>
+  <div class="area-list">
+    <span>Saint-Orens-de-Gameville</span>
+    <span>Quint-Fonsegrives</span>
+    <span>Balma</span>
+    <span>Labège</span>
+    <span>Drémil-Lafage</span>
+    <span>Flourens</span>
+    <span>Saint-Jean</span>
+    <span>L'Union</span>
+  </div>
+</section>
 
-  <section class="contact" id="contact"><h2 class="section-title">Contactez-nous</h2>
-    <p class="section-intro">Demandez votre devis ou choisissez une date et un horaire pour votre prestation. Toute réservation sera confirmée après validation par Marques Nettoyage.</p>
-    <form class="quote-form" action="https://script.google.com/macros/s/AKfycbypk931iNuuPMtxyvgyuGDQ5cWeejBThm95KkyITH1n6mX-Zs93q6AS0sBL6yEYiv8lDw/exec" method="POST">
-      <label for="nom">Nom et prénom *</label><input type="text" id="nom" name="Nom et prénom" placeholder="Votre nom complet" required>
-      <label for="telephone">Téléphone mobile *</label><input type="tel" id="telephone" name="Téléphone" placeholder="06 12 34 56 78" inputmode="numeric" pattern="0[67][0-9]{8}" maxlength="10" minlength="10" oninput="this.value=this.value.replace(/[^0-9]/g,'').slice(0,10)" required>
-      <label for="email">Adresse e-mail *</label><input type="email" id="email" name="E-mail" placeholder="exemple@email.com" required>
-      <label for="adresse">Adresse du lieu d'intervention *</label><input type="text" id="adresse" name="Adresse du service" placeholder="Adresse, code postal et ville" required>
+<section class="contact" id="contact">
+  <h2 class="section-title">Contactez-nous</h2>
+  <p class="section-intro">Demandez votre devis ou choisissez une date et un horaire pour votre prestation. Toute réservation sera confirmée après validation par Marques Nettoyage.</p>
 
-      <div class="booking-box"><h3>Réserver une prestation</h3>
-        <p class="form-note">Choisissez le type de nettoyage, la date, la durée et l'horaire souhaité.</p>
-        <label for="prestation">Type de prestation *</label>
-        <select id="prestation" name="Prestation souhaitée" required>
-          <option value="">Choisissez une prestation</option><option value="maison">Nettoyage maison / appartement</option><option value="bureau">Nettoyage bureau</option><option value="commerce">Nettoyage commerce</option><option value="chantier">Nettoyage fin de chantier</option><option value="special">Autres services professionnels</option>
-        </select>
-        <label for="dateRdv">Date souhaitée *</label><input type="date" id="dateRdv" name="Date souhaitée" required>
-        <label for="duree">Durée de la prestation *</label>
-        <select id="duree" name="Durée" required><option value="2">2 heures minimum</option><option value="3">3 heures</option><option value="4">4 heures</option><option value="5">5 heures</option><option value="6">6 heures</option><option value="7">7 heures</option><option value="8">8 heures</option></select>
-        <label for="heureRdv">Horaire souhaité *</label><select id="heureRdv" name="Horaire souhaité" required disabled><option value="">Choisissez une date et une prestation</option></select>
-        <div class="booking-info" id="planningInfo" aria-live="polite">Les horaires proposés dépendent du type de prestation et du jour choisi.</div>
-        <input type="hidden" name="Statut réservation" value="En attente de confirmation">
+  <form class="quote-form" action="https://script.google.com/macros/s/AKfycbypk931iNuuPMtxyvgyuGDQ5cWeejBThm95KkyITH1n6mX-Zs93q6AS0sBL6yEYiv8lDw/exec" method="POST">
+
+    <label for="nom">Nom et prénom *</label>
+    <input type="text" id="nom" name="Nom et prénom" placeholder="Votre nom complet" required>
+
+    <label for="telephone">Téléphone mobile *</label>
+    <input type="tel" id="telephone" name="Téléphone" placeholder="06 12 34 56 78" inputmode="numeric" pattern="0[67][0-9]{8}" maxlength="10" minlength="10" oninput="this.value=this.value.replace(/[^0-9]/g,'').slice(0,10)" required>
+
+    <label for="email">Adresse e-mail *</label>
+    <input type="email" id="email" name="E-mail" placeholder="exemple@email.com" required>
+
+    <label for="adresse">Adresse du lieu d'intervention *</label>
+    <input type="text" id="adresse" name="Adresse du service" placeholder="Adresse, code postal et ville" required>
+
+    <div class="booking-box">
+      <h3>Réserver une prestation</h3>
+      <p class="form-note">Choisissez le type de nettoyage, la date, la durée et l'horaire souhaité.</p>
+
+      <label for="prestation">Type de prestation *</label>
+      <select id="prestation" name="Prestation souhaitée" required>
+        <option value="">Choisissez une prestation</option>
+        <option value="maison">Nettoyage maison / appartement</option>
+        <option value="bureau">Nettoyage bureau</option>
+        <option value="commerce">Nettoyage commerce</option>
+        <option value="chantier">Nettoyage fin de chantier</option>
+        <option value="special">Autres services professionnels</option>
+      </select>
+
+      <label for="dateRdv">Date souhaitée *</label>
+      <input type="date" id="dateRdv" name="Date souhaitée" required>
+
+      <label for="duree">Durée de la prestation *</label>
+      <select id="duree" name="Durée" required>
+        <option value="2">2 heures minimum</option>
+        <option value="3">3 heures</option>
+        <option value="4">4 heures</option>
+        <option value="5">5 heures</option>
+        <option value="6">6 heures</option>
+        <option value="7">7 heures</option>
+        <option value="8">8 heures</option>
+      </select>
+
+      <label for="heureRdv">Horaire souhaité *</label>
+      <select id="heureRdv" name="Horaire souhaité" required disabled>
+        <option value="">Choisissez une date et une prestation</option>
+      </select>
+
+      <div class="booking-info" id="planningInfo" aria-live="polite">
+        Les horaires proposés dépendent du type de prestation et du jour choisi.
       </div>
-      <label for="message">Informations complémentaires</label><textarea id="message" name="Message" rows="5" placeholder="Décrivez vos besoins, la superficie du logement ou des locaux et vos disponibilités..."></textarea>
-      <button type="submit" class="submit-btn" id="submitBtn">ENVOYER MA DEMANDE DE DEVIS / RÉSERVATION</button>
-      <p class="form-note">* Champs obligatoires. Votre demande de réservation sera confirmée après validation par Marques Nettoyage.</p>
-    </form>
-  </section>
 
-  <footer><h3>MARQUES NETTOYAGE</h3><p>Services à domicile et professionnels</p><p>Saint-Orens-de-Gameville et ses alentours</p>
-    <p>WhatsApp : <a href="https://wa.me/33666204511" target="_blank" rel="noopener noreferrer">06 66 20 45 11</a></p>
-    <p>E-mail : <a href="mailto:Eliene@marquesnettoyage.com">Eliene@marquesnettoyage.com</a></p>
-    <p>©️ 2026 Marques Nettoyage - Tous droits réservés</p>
-  </footer>
-  <a class="whatsapp" href="https://wa.me/33666204511?text=Bonjour%2C%20je%20souhaite%20un%20renseignement" target="_blank" rel="noopener noreferrer" aria-label="Contacter Marques Nettoyage sur WhatsApp">WhatsApp</a>
+      <input type="hidden" name="Statut réservation" value="En attente de confirmation">
+    </div>
 
-  <script>
-    const prestation = document.getElementById("prestation");
-    const dateRdv = document.getElementById("dateRdv");
-    const duree = document.getElementById("duree");
-    const heureRdv = document.getElementById("heureRdv");
-    const planningInfo = document.getElementById("planningInfo");
-    const formulaire = document.querySelector(".quote-form");
-    const submitBtn = document.getElementById("submitBtn");
+    <label for="message">Informations complémentaires</label>
+    <textarea id="message" name="Message" rows="5" placeholder="Décrivez vos besoins, la superficie du logement ou des locaux et vos disponibilités..."></textarea>
 
-    // URL de l'application Web Apps Script déjà déployée.
-    const AGENDA_API = "https://script.google.com/macros/s/AKfycbypk931iNuuPMtxyvgyuGDQ5cWeejBThm95KkyITH1n6mX-Zs93q6AS0sBL6yEYiv8lDw/exec";
-    let generationHoraires = 0;
+    <button type="submit" class="submit-btn" id="submitBtn">ENVOYER MA DEMANDE DE DEVIS / RÉSERVATION</button>
 
-    function dateLocale() {
+    <p class="form-note">* Champs obligatoires. Votre demande de réservation sera confirmée après validation par Marques Nettoyage.</p>
+  </form>
+</section>
+
+<footer>
+  <h3>MARQUES NETTOYAGE</h3>
+  <p>Services à domicile et professionnels</p>
+  <p>Saint-Orens-de-Gameville et ses alentours</p>
+  <p>WhatsApp : <a href="https://wa.me/33666204511" target="_blank" rel="noopener noreferrer">06 66 20 45 11</a></p>
+  <p>E-mail : <a href="mailto:Eliene@marquesnettoyage.com">Eliene@marquesnettoyage.com</a></p>
+  <p>©️ 2026 Marques Nettoyage - Tous droits réservés</p>
+</footer>
+
+<a class="whatsapp" href="https://wa.me/33666204511?text=Bonjour%2C%20je%20souhaite%20un%20renseignement" target="_blank" rel="noopener noreferrer" aria-label="Contacter Marques Nettoyage sur WhatsApp">WhatsApp</a>
+
+<script>
+const prestation = document.getElementById("prestation");
+const dateRdv = document.getElementById("dateRdv");
+const duree = document.getElementById("duree");
+const heureRdv = document.getElementById("heureRdv");
+const planningInfo = document.getElementById("planningInfo");
+const formulaire = document.querySelector(".quote-form");
+const submitBtn = document.getElementById("submitBtn");
+
+const AGENDA_API = "https://script.google.com/macros/s/AKfycbypk931iNuuPMtxyvgyuGDQ5cWeejBThm95KkyITH1n6mX-Zs93q6AS0sBL6yEYiv8lDw/exec";
+
+let generationHoraires = 0;
+
+function dateLocale() {
+  const maintenant = new Date();
+  return maintenant.getFullYear() + "-" +
+    String(maintenant.getMonth() + 1).padStart(2, "0") + "-" +
+    String(maintenant.getDate()).padStart(2, "0");
+}
+
+dateRdv.min = dateLocale();
+
+function creerCreneaux(service, date, heures) {
+  const jour = new Date(date + "T12:00:00").getDay();
+  const weekend = jour === 0 || jour === 6;
+  const domicile = service === "maison";
+
+  let debut, fin;
+
+  if (domicile && weekend) {
+    planningInfo.textContent = "Le nettoyage des maisons et appartements est disponible uniquement du lundi au vendredi, de 9h à 17h.";
+    return [];
+  }
+
+  if (domicile) {
+    debut = 9;
+    fin = 17;
+    planningInfo.textContent = "Nettoyage à domicile : du lundi au vendredi, de 9h à 17h. Durée minimale : 2 heures.";
+  } else if (weekend) {
+    debut = 9;
+    fin = 23;
+    planningInfo.textContent = "Services professionnels : samedi et dimanche, de 9h à 23h. Durée minimale : 2 heures.";
+  } else {
+    debut = 17;
+    fin = 23;
+    planningInfo.textContent = "Services professionnels : du lundi au vendredi, de 17h à 23h. Durée minimale : 2 heures.";
+  }
+
+  const creneaux = [];
+
+  for (let h = debut; h + heures <= fin; h++) {
+    if (date === dateLocale()) {
       const maintenant = new Date();
-      return maintenant.getFullYear() + "-" +
-        String(maintenant.getMonth() + 1).padStart(2, "0") + "-" +
-        String(maintenant.getDate()).padStart(2, "0");
+      if (h * 60 <= maintenant.getHours() * 60 + maintenant.getMinutes()) continue;
     }
-    dateRdv.min = dateLocale();
 
-    function creerCreneaux(service, date, heures) {
-      const jour = new Date(date + "T12:00:00").getDay();
-      const weekend = jour === 0 || jour === 6;
-      const domicile = service === "maison";
-      let debut, fin;
+    creneaux.push(String(h).padStart(2, "0") + ":00");
+  }
 
-      if (domicile && weekend) {
-        planningInfo.textContent = "Le nettoyage des maisons et appartements est disponible uniquement du lundi au vendredi, de 9h à 17h.";
-        return [];
+  return creneaux;
+}
+
+function consulterAgenda(date, heures, creneaux) {
+  return new Promise((resolve, reject) => {
+    if (!creneaux.length) {
+      resolve([]);
+      return;
+    }
+
+    const callback = "agendaCallback_" + Date.now() + "_" + Math.floor(Math.random() * 1000000);
+    const script = document.createElement("script");
+    let termine = false;
+
+    const timeout = setTimeout(() => {
+      finir(new Error("Le calendrier ne répond pas après 15 secondes."));
+    }, 15000);
+
+    function finir(erreur, resultat) {
+      if (termine) return;
+
+      termine = true;
+      clearTimeout(timeout);
+      delete window[callback];
+
+      if (script.parentNode) {
+        script.parentNode.removeChild(script);
       }
-      if (domicile) {
-        debut = 9; fin = 17;
-        planningInfo.textContent = "Nettoyage à domicile : du lundi au vendredi, de 9h à 17h. Durée minimale : 2 heures.";
-      } else if (weekend) {
-        debut = 9; fin = 23;
-        planningInfo.textContent = "Services professionnels : samedi et dimanche, de 9h à 23h. Durée minimale : 2 heures.";
+
+      if (erreur) {
+        reject(erreur);
       } else {
-        debut = 17; fin = 23;
-        planningInfo.textContent = "Services professionnels : du lundi au vendredi, de 17h à 23h. Durée minimale : 2 heures.";
-      }
-
-      const creneaux = [];
-      for (let h = debut; h + heures <= fin; h++) {
-        if (date === dateLocale()) {
-          const maintenant = new Date();
-          if (h * 60 <= maintenant.getHours() * 60 + maintenant.getMinutes()) continue;
-        }
-        creneaux.push(String(h).padStart(2, "0") + ":00");
-      }
-      return creneaux;
-    }
-
-    function consulterAgenda(date, heures, creneaux) {
-      return new Promise((resolve, reject) => {
-        if (!creneaux.length) { resolve([]); return; }
-
-        const callback = "agendaCallback_" + Date.now() + "_" + Math.floor(Math.random() * 1000000);
-        const script = document.createElement("script");
-        let termine = false;
-        const timeout = setTimeout(() => finir(new Error("Le calendrier ne répond pas.")), 15000);
-
-        function finir(erreur, resultat) {
-          if (termine) return;
-          termine = true;
-          clearTimeout(timeout);
-          delete window[callback];
-          if (script.parentNode) script.parentNode.removeChild(script);
-          if (erreur) reject(erreur); else resolve(resultat);
-        }
-
-        window[callback] = resultat => {
-          if (!resultat || !Array.isArray(resultat.availableSlots)) {
-            finir(new Error("Réponse du calendrier invalide."));
-            return;
-          }
-          finir(null, resultat.availableSlots);
-        };
-        script.onerror = () => finir(new Error("Impossible de contacter le calendrier."));
-
-        const params = new URLSearchParams({
-          action: "availability", date: date, duration: String(heures),
-          slots: creneaux.join(","), callback: callback
-        });
-        script.src = AGENDA_API + "?" + params.toString();
-        document.head.appendChild(script);
-      });
-    }
-
-    function afficherCreneaux(creneaux, heures) {
-      heureRdv.innerHTML = "";
-      if (!creneaux.length) {
-        heureRdv.add(new Option("Aucun horaire disponible", ""));
-        heureRdv.disabled = true;
-        planningInfo.textContent += " Aucun créneau libre pour cette durée.";
-        return;
-      }
-      heureRdv.add(new Option("Choisissez votre horaire", ""));
-      creneaux.forEach(horaire => {
-        const fin = String(Number(horaire.slice(0, 2)) + heures).padStart(2, "0") + ":00";
-        heureRdv.add(new Option(horaire + " - " + fin, horaire));
-      });
-      heureRdv.disabled = false;
-    }
-
-    async function actualiserHoraires() {
-      const numero = ++generationHoraires;
-      const service = prestation.value;
-      const date = dateRdv.value;
-      const heures = Number(duree.value);
-      heureRdv.innerHTML = "";
-      heureRdv.disabled = true;
-
-      if (!service || !date) {
-        heureRdv.add(new Option("Choisissez une date et une prestation", ""));
-        planningInfo.textContent = "Choisissez une prestation et une date pour afficher les horaires autorisés.";
-        return;
-      }
-      if (date < dateLocale()) {
-        heureRdv.add(new Option("Date non valide", ""));
-        planningInfo.textContent = "Veuillez choisir une date à partir d'aujourd'hui.";
-        return;
-      }
-
-      const creneaux = creerCreneaux(service, date, heures);
-      if (!creneaux.length) {
-        afficherCreneaux([], heures);
-        return;
-      }
-
-      planningInfo.textContent += " Vérification des disponibilités dans notre agenda...";
-      try {
-        const libres = await consulterAgenda(date, heures, creneaux);
-        // Ignore une ancienne réponse si l'utilisateur a changé ses choix entre-temps.
-        if (numero !== generationHoraires) return;
-        afficherCreneaux(libres, heures);
-        planningInfo.textContent += " Les créneaux déjà confirmés ne sont pas proposés.";
-      } catch (erreur) {
-        if (numero !== generationHoraires) return;
-        heureRdv.innerHTML = "";
-        heureRdv.add(new Option("Disponibilité momentanément indisponible", ""));
-        heureRdv.disabled = true;
-        planningInfo.textContent = "Impossible de vérifier le calendrier. Veuillez réessayer ou nous contacter par WhatsApp.";
+        resolve(resultat);
       }
     }
 
-    prestation.addEventListener("change", actualiserHoraires);
-    dateRdv.addEventListener("change", actualiserHoraires);
-    duree.addEventListener("change", actualiserHoraires);
+    window[callback] = resultat => {
+      if (!resultat || !Array.isArray(resultat.availableSlots)) {
+        finir(new Error("Réponse du calendrier invalide."));
+        return;
+      }
 
-    formulaire.addEventListener("submit", event => {
-      if (!prestation.value || !dateRdv.value || !heureRdv.value || heureRdv.disabled) {
-        event.preventDefault();
-        alert("Veuillez choisir une prestation, une date et un horaire disponible.");
-        return;
-      }
-      if (dateRdv.value < dateLocale()) {
-        event.preventDefault();
-        alert("Veuillez choisir une date valide.");
-        return;
-      }
-      submitBtn.disabled = true;
-      submitBtn.textContent = "ENVOI EN COURS...";
+      finir(null, resultat.availableSlots);
+    };
+
+    script.onerror = () => {
+      finir(new Error("Impossible de charger la réponse Google Apps Script."));
+    };
+
+    const params = new URLSearchParams({
+      action: "availability",
+      date: date,
+      duration: String(heures),
+      slots: creneaux.join(","),
+      callback: callback
     });
-  </script>
+
+    script.src = AGENDA_API + "?" + params.toString();
+    document.head.appendChild(script);
+  });
+}
+
+function afficherCreneaux(creneaux, heures) {
+  heureRdv.innerHTML = "";
+
+  if (!creneaux.length) {
+    heureRdv.add(new Option("Aucun horaire disponible", ""));
+    heureRdv.disabled = true;
+    planningInfo.textContent += " Aucun créneau libre pour cette durée.";
+    return;
+  }
+
+  heureRdv.add(new Option("Choisissez votre horaire", ""));
+
+  creneaux.forEach(horaire => {
+    const fin = String(Number(horaire.slice(0, 2)) + heures).padStart(2, "0") + ":00";
+    heureRdv.add(new Option(horaire + " - " + fin, horaire));
+  });
+
+  heureRdv.disabled = false;
+}
+
+async function actualiserHoraires() {
+  const numero = ++generationHoraires;
+  const service = prestation.value;
+  const date = dateRdv.value;
+  const heures = Number(duree.value);
+
+  heureRdv.innerHTML = "";
+  heureRdv.disabled = true;
+
+  if (!service || !date) {
+    heureRdv.add(new Option("Choisissez une date et une prestation", ""));
+    planningInfo.textContent = "Choisissez une prestation et une date pour afficher les horaires autorisés.";
+    return;
+  }
+
+  if (date < dateLocale()) {
+    heureRdv.add(new Option("Date non valide", ""));
+    planningInfo.textContent = "Veuillez choisir une date à partir d'aujourd'hui.";
+    return;
+  }
+
+  const creneaux = creerCreneaux(service, date, heures);
+
+  if (!creneaux.length) {
+    afficherCreneaux([], heures);
+    return;
+  }
+
+  planningInfo.textContent += " Vérification des disponibilités dans notre agenda...";
+
+  try {
+    const libres = await consulterAgenda(date, heures, creneaux);
+
+    if (numero !== generationHoraires) return;
+
+    afficherCreneaux(libres, heures);
+
+    planningInfo.textContent += " Les créneaux déjà confirmés ne sont pas proposés.";
+
+  } catch (erreur) {
+    if (numero !== generationHoraires) return;
+
+    console.error("Erreur Google Agenda:", erreur);
+
+    heureRdv.innerHTML = "";
+    heureRdv.add(new Option("Erreur de connexion", ""));
+    heureRdv.disabled = true;
+
+    planningInfo.textContent =
+      "Erreur calendrier : " + erreur.message;
+  }
+}
+
+prestation.addEventListener("change", actualiserHoraires);
+dateRdv.addEventListener("change", actualiserHoraires);
+duree.addEventListener("change", actualiserHoraires);
+
+formulaire.addEventListener("submit", event => {
+  if (!prestation.value || !dateRdv.value || !heureRdv.value || heureRdv.disabled) {
+    event.preventDefault();
+    alert("Veuillez choisir une prestation, une date et un horaire disponible.");
+    return;
+  }
+
+  if (dateRdv.value < dateLocale()) {
+    event.preventDefault();
+    alert("Veuillez choisir une date valide.");
+    return;
+  }
+
+  submitBtn.disabled = true;
+  submitBtn.textContent = "ENVOI EN COURS...";
+});
+</script>
+
 </body>
 </html>
